@@ -87,7 +87,7 @@ export default function AddShowForm() {
   });
   async function onSubmit(values: z.infer<typeof showFormSchema>) {
     const selectedTheater = theaters?.find(
-      (theater) => theater.id == values.theater_id
+      (theater) => theater.id == values.theater_id,
     );
     // calendar was returning GMT+3:30 iran time zone that caused problem
     // and returned 1 day before selected date
@@ -97,8 +97,8 @@ export default function AddShowForm() {
       Date.UTC(
         localDate.getFullYear(),
         localDate.getMonth(),
-        localDate.getDate()
-      )
+        localDate.getDate(),
+      ),
     );
 
     try {
@@ -108,6 +108,7 @@ export default function AddShowForm() {
         available_seats_count: selectedTheater?.capacity,
         theater_id: parseInt(values.theater_id),
         movie_id: parseInt(values.movie_id),
+        booked_seats: [],
         date: utcDate,
       });
       if (!response.success) {
@@ -229,7 +230,7 @@ export default function AddShowForm() {
                         variant={"outline"}
                         className={cn(
                           " pl-3 text-left font-normal",
-                          !field.value && "text-muted-foreground"
+                          !field.value && "text-muted-foreground",
                         )}
                       >
                         {field.value ? (
