@@ -59,7 +59,7 @@ export default function EditTheaterForm({ theater }: EditTheaterFormProps) {
       name: theater.name,
       address: theater.address,
       capacity: String(theater.capacity),
-      features: JSON.parse(theater.features),
+      features: theater.features,
     },
   });
   async function onSubmit(values: z.infer<typeof theaterFormSchema>) {
@@ -69,12 +69,12 @@ export default function EditTheaterForm({ theater }: EditTheaterFormProps) {
       const response = await updateTheater(theater.id, {
         ...payload,
         capacity: parseInt(payload.capacity),
-        features: JSON.stringify(payload.features),
+        features: payload.features,
       });
       if (!response.success) {
         throw new Error("ویرایش فیلم با خطا مواجه شد. دوباره تلاش کنید.");
       }
-      router.push("/admin/movies");
+      router.push("/admin/theaters");
       router.refresh();
       toast.success("ویرایش فیلم با موفقیت انجام شد.");
     } catch (err: any) {
@@ -169,8 +169,8 @@ export default function EditTheaterForm({ theater }: EditTheaterFormProps) {
                                   ? field.onChange([...field.value, item.id])
                                   : field.onChange(
                                       field.value?.filter(
-                                        (value) => value !== item.id
-                                      )
+                                        (value) => value !== item.id,
+                                      ),
                                     );
                               }}
                             />
