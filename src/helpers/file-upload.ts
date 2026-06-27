@@ -6,14 +6,14 @@ export const uploadFileGetUrl = async (file: File) => {
   try {
     const filename = `${Date.now()}-${file.name}`;
     const uploadResponse = await supabase.storage
-      .from("default")
+      .from("cars")
       .upload(filename, file);
 
     if (uploadResponse.error || !uploadResponse.data) {
       throw new Error("آپلود فایل  خطا مواجه شد. لطفا دوباره تلاش کنید.");
     }
 
-    const { data } = supabase.storage.from("default").getPublicUrl(filename);
+    const { data } = supabase.storage.from("cars").getPublicUrl(filename);
 
     return {
       success: true,
