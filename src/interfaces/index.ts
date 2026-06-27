@@ -28,7 +28,7 @@ export interface ITheater {
   name: string;
   address: string;
   capacity: number;
-  features: string;
+  features: string[];
   created_at: string;
   updated_at: string;
   is_active: boolean;
