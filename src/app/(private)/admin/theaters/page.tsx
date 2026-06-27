@@ -60,15 +60,15 @@ export default async function AdminTheatersPage() {
             <TableBody>
               {theaters.map((theater, idx) => {
                 //map selected features of theater to theater info object(label, icon, id)
-                const selectedFeatures = JSON.parse(theater.features).map(
+                const selectedFeatures = theater.features.map(
                   (feature: string) => {
                     const featureIndex = theaterEquipments.findIndex(
-                      (equipment) => equipment.id === feature
+                      (equipment) => equipment.id === feature,
                     );
                     if (featureIndex !== -1)
                       return theaterEquipments[featureIndex];
-                  }
-                );
+                  },
+                ) as { id: string; label: string; icon: string }[];
                 return (
                   <TableRow
                     key={theater.id}
@@ -85,21 +85,15 @@ export default async function AdminTheatersPage() {
                     </TableCell>
                     <TableCell className="border" align="center">
                       <div className="flex flex-wrap gap-2 justify-center items-center">
-                        {selectedFeatures.map(
-                          (item: {
-                            id: string;
-                            label: string;
-                            icon: string;
-                          }) => {
-                            return (
-                              <TheaterFeature
-                                key={`${item.id} - ${theater.id}`}
-                                label={item.label}
-                                icon={item.icon}
-                              />
-                            );
-                          }
-                        )}
+                        {selectedFeatures.map((item) => {
+                          return (
+                            <TheaterFeature
+                              key={`${item.id} - ${theater.id}`}
+                              label={item.label}
+                              icon={item.icon}
+                            />
+                          );
+                        })}
                       </div>
                     </TableCell>
                     <TableCell className="border" align="center">
