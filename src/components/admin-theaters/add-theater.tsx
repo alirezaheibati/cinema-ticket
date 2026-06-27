@@ -64,7 +64,7 @@ export default function AddTheaterForm() {
       const response = await addTheater({
         ...payload,
         capacity: parseInt(payload.capacity),
-        features: JSON.stringify(payload.features),
+        features: payload.features,
       });
       if (!response.success) {
         throw new Error("ذخیره سالن با خطا مواجه شد. دوباره تلاش کنید.");
@@ -165,8 +165,8 @@ export default function AddTheaterForm() {
                                   ? field.onChange([...field.value, item.id])
                                   : field.onChange(
                                       field.value?.filter(
-                                        (value) => value !== item.id
-                                      )
+                                        (value) => value !== item.id,
+                                      ),
                                     );
                               }}
                             />
